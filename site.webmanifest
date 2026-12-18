@@ -1,0 +1,22 @@
+{
+  "name": "MD Arafat Koyes | Web Developer & AI Builder",
+  "short_name": "Arafat Koyes",
+  "description": "Portfolio of MD Arafat Koyes, web developer and AI builder.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#06080d",
+  "theme_color": "#06080d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

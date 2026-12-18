@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SQL injection and website safety: what I check before I deploy | MD Arafat Koyes</title>
+    <meta name="description" content="A plain-language guide to SQL injection, the headers and settings that protect a website, and the basic SEO steps I use before a launch.">
+    <meta name="author" content="MD Arafat Koyes">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#050506">
+    <link rel="canonical" href="https://YOUR-DOMAIN/notes/website-security-and-sql-injection">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MD Arafat Koyes">
+    <meta property="og:title" content="SQL injection and website safety: what I check before I deploy | MD Arafat Koyes">
+    <meta property="og:description" content="A plain-language guide to SQL injection, the headers and settings that protect a website, and the basic SEO steps I use before a launch.">
+    <meta property="og:url" content="https://YOUR-DOMAIN/notes/website-security-and-sql-injection">
+    <meta property="og:image" content="https://YOUR-DOMAIN/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MD Arafat Koyes, web developer and AI tool builder">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SQL injection and website safety: what I check before I deploy | MD Arafat Koyes">
+    <meta name="twitter:description" content="A plain-language guide to SQL injection, the headers and settings that protect a website, and the basic SEO steps I use before a launch.">
+    <meta name="twitter:image" content="https://YOUR-DOMAIN/og-image.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "SQL injection and website safety: what I check before I deploy",
+        "description": "A plain-language guide to SQL injection, the headers and settings that protect a website, and the basic SEO steps I use before a launch.",
+        "image": "https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "inLanguage": "en-CA",
+        "author": {
+                "@type": "Person",
+                "name": "MD Arafat Koyes",
+                "url": "https://YOUR-DOMAIN/"
+        },
+        "mainEntityOfPage": "https://YOUR-DOMAIN/notes/website-security-and-sql-injection"
+}
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap bar">
+            <a class="brand" href="/#top" aria-label="MD Arafat Koyes, home">
+                <img src="/logo-96.webp" alt="" width="32" height="32">
+                <span>Arafat Koyes</span>
+            </a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="/#work">Work</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#writing">Writing</a>
+                <a href="/#game">Game</a>
+                <a href="/#about">About</a>
+                <a href="/#contact" data-contact>Contact</a>
+            </nav>
+            <div class="bar-end">
+                <button class="btn btn-light btn-sm bar-cta" type="button" data-contact>Get in touch</button>
+                <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <article class="post">
+            <div class="wrap post-wrap">
+                <p class="crumb"><a href="/#writing">&larr; All writing</a></p>
+                <p class="tag-line"><span class="tag">Security</span> My notes</p>
+                <h1>SQL injection and website safety: what I check before I deploy</h1>
+                <p class="post-meta">By MD Arafat Koyes &middot; <time datetime="2026-12-17">December 17, 2026</time> &middot; 6 min read</p>
+                <figure class="post-photo">
+                    <img src="https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" alt="Code on a computer screen" width="1200" height="630" decoding="async" referrerpolicy="no-referrer">
+                    <figcaption>Photo: <a href="https://www.pexels.com/photo/574077/" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                </figure>
+                <div class="prose">
+            <p>Before I put any website online I go through the same short list. Most of it is not clever. It is the boring stuff that stops the common attacks, and SQL injection is the one I want to start with because it is old, easy to cause by accident, and still shows up in real sites.</p>
+            <p>One honest note first: no one can promise a website is fully secure. What I can do is close the well-known doors and check that they stay closed. That is what this list is for.</p>
+
+            <h2>What SQL injection is</h2>
+            <p>A lot of websites talk to a database. A login form, for example, might run a query like this one.</p>
+            <pre><code>SELECT * FROM users WHERE email = '" + email + "' AND password = '" + password + "'</code></pre>
+            <p>If the code simply glues what the visitor typed into that sentence, the visitor can type SQL instead of an email. The database cannot tell the difference between my query and the extra text, so it runs both. That can mean logging in as someone else, reading data that should be private, or changing and deleting it.</p>
+
+            <h2>How I stop it</h2>
+            <ul>
+                <li><strong>Parameterised queries.</strong> This is the real fix. The query and the values travel separately, so the database always treats what the visitor typed as data, never as code. In Node.js that looks like <code>db.query('SELECT * FROM users WHERE email = $1', [email])</code>.</li>
+                <li><strong>An ORM or query builder</strong> that uses parameters for me, as long as I do not paste raw strings into it.</li>
+                <li><strong>Validate input.</strong> If a field should be a number or an email, I reject anything else on the server. This helps, but it is a second layer, not a replacement for parameters.</li>
+                <li><strong>Least privilege.</strong> The database account the website uses should only be able to do what the site needs. It should not be able to drop tables or read everything.</li>
+                <li><strong>Quiet error messages.</strong> Visitors see a plain message. The details go to my logs, because database errors tell an attacker how the query is built.</li>
+            </ul>
+
+            <h2>The rest of the safety list</h2>
+            <ul>
+                <li><strong>HTTPS everywhere</strong>, with HSTS so browsers never try the plain http address.</li>
+                <li><strong>Security headers.</strong> A Content-Security-Policy that only allows scripts and images I actually use, plus X-Content-Type-Options, X-Frame-Options (or <code>frame-ancestors</code>), Referrer-Policy and Permissions-Policy.</li>
+                <li><strong>Escape output.</strong> Anything a visitor typed is escaped before it is shown on a page. This is what stops cross-site scripting.</li>
+                <li><strong>Secrets stay out of the code.</strong> Passwords, API keys and tokens live in environment variables, never in the repository.</li>
+                <li><strong>Passwords are hashed</strong> with a slow algorithm such as bcrypt or Argon2, never stored as plain text.</li>
+                <li><strong>Keep dependencies updated</strong> and run <code>npm audit</code> now and then.</li>
+                <li><strong>Limit login attempts</strong> and protect forms from automated abuse.</li>
+                <li><strong>Backups</strong> that I have actually tried to restore.</li>
+            </ul>
+
+            <h2>When I deploy to Vercel</h2>
+            <p>A site made of static files has no database, so SQL injection cannot happen on it. The rest still applies. On Vercel I set the headers in a <code>vercel.json</code> file, keep secrets in the project's environment variables, and turn on two-factor sign-in for my GitHub and Vercel accounts, because a stolen account is an easier way in than any code bug.</p>
+            <p>Until I am ready to launch, I keep the site hidden from search engines. I add an <code>X-Robots-Tag: noindex</code> header and check the project's Deployment Protection settings in Vercel. Anyone who has the link can still open a public deployment, so I do not post the link anywhere I do not want it seen. When I am ready, I remove the noindex header.</p>
+
+            <h2>The SEO basics I do at launch</h2>
+            <ul>
+                <li>One clear <code>&lt;title&gt;</code> and meta description per page, and one <code>&lt;h1&gt;</code>.</li>
+                <li>A canonical link on each page, so there is one official address.</li>
+                <li>A <code>sitemap.xml</code> and a <code>robots.txt</code> that points to it, then submit the site in Google Search Console.</li>
+                <li>Structured data (JSON-LD) for the site, for me as a person, and for each article.</li>
+                <li>Fast pages: small images with width and height set, lazy loading, and little blocking JavaScript.</li>
+                <li>Mobile-friendly layout, readable text and alt text on every image.</li>
+                <li>Links between my own pages, and descriptive link text instead of &ldquo;click here&rdquo;.</li>
+                <li>Real, useful writing. No tricks. Good content and a fast, safe site are what search engines reward over time.</li>
+            </ul>
+
+            <h2>What I take from it</h2>
+            <p>Security and SEO have the same root: care. A site that is safe, fast and clear is better for visitors and better for search engines. I run this list on every project, and I would rather repeat a boring checklist than be surprised later.</p>
+            </div>
+
+                <aside class="credit" aria-labelledby="credit-title">
+                    <h2 id="credit-title">Further reading</h2>
+                    <p>This note is my own, written from my experience building websites. These pages go deeper and are worth reading.</p>
+                    <ul>
+                        <li><a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank" rel="noopener noreferrer">OWASP: SQL Injection<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: SQL Injection Prevention Cheat Sheet<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" target="_blank" rel="noopener noreferrer">MDN: Content Security Policy<span class="sr-only"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google Search Central: SEO Starter Guide<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </aside>
+
+                <nav class="more" aria-label="More notes">
+                    <h2>More research notes</h2>
+                    <ul><li><a href="/research/geowind2plan-wind-aware-drone-routes"><span class="tag">AI in engineering</span>Predicting city winds in seconds, so drones can fly smarter routes</a></li><li><a href="/research/rudderbench-ai-agents-and-stop-requests"><span class="tag">AI agents</span>Do AI agents stop when you tell them to? A new benchmark checks</a></li><li><a href="/research/singapore-consensus-ai-safety-2026"><span class="tag">AI safety</span>What more than 100 researchers agree AI safety work should focus on</a></li></ul>
+                </nav>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap foot-grid">
+            <div class="foot-brand">
+                <a class="brand" href="/#top" aria-label="Back to top"><img src="/logo-96.webp" alt="" width="32" height="32" loading="lazy"><span>Arafat Koyes</span></a>
+                <p>Web developer and AI tool builder in the Greater Toronto Area, Canada.</p>
+            </div>
+            <nav aria-label="Explore">
+                <h2>Explore</h2>
+                <ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#about">About</a></li></ul>
+            </nav>
+            <nav aria-label="AI research notes">
+                <h2>AI research notes</h2>
+                <ul><li><a href="/research/geowind2plan-wind-aware-drone-routes">Predicting city winds in seconds, so drones can fly smarter routes</a></li><li><a href="/research/rudderbench-ai-agents-and-stop-requests">Do AI agents stop when you tell them to? A new benchmark checks</a></li><li><a href="/research/singapore-consensus-ai-safety-2026">What more than 100 researchers agree AI safety work should focus on</a></li><li><a href="/notes/website-security-and-sql-injection">SQL injection and website safety: what I check before I deploy</a></li><li><a href="/research/embodied-ai-systems-challenge">Embodied AI is a systems problem, not just a software problem</a></li></ul>
+            </nav>
+            <nav aria-label="Connect">
+                <h2>Connect</h2>
+                <ul>
+                    <li><button class="link-button" type="button" data-contact>Email</button></li>
+                    <li><a href="https://www.linkedin.com/in/mdarafatkoyes" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://github.com/arafdewann" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/araf_dewan_" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap foot-base">
+            <span>&copy; 2027 MD Arafat Koyes</span>
+            <span>Photos from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>. Research notes are original summaries; credit to the sources is given in each note.</span>
+        </div>
+    </footer>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title" data-email-user="mdarafatkoyes" data-email-host="gmail.com">
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close">&times;</button>
+        <h2 id="dialog-title">Email address</h2>
+        <p>Send me a message and I will reply as soon as I can.</p>
+        <p class="email-line" id="email-line"></p>
+        <div class="dialog-actions">
+            <a class="btn btn-light" id="email-open" href="/#contact">Open email app</a>
+            <button class="btn btn-outline" type="button" id="email-copy">Copy address</button>
+        </div>
+        <p class="status" id="email-status" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>

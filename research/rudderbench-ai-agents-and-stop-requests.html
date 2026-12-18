@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Do AI agents stop when you tell them to? A new benchmark checks | MD Arafat Koyes</title>
+    <meta name="description" content="A summary of RudderBench, a December 2026 benchmark that tests whether LLM agents respect restrictions and stop requests during autonomous tasks.">
+    <meta name="author" content="MD Arafat Koyes">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#050506">
+    <link rel="canonical" href="https://YOUR-DOMAIN/research/rudderbench-ai-agents-and-stop-requests">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MD Arafat Koyes">
+    <meta property="og:title" content="Do AI agents stop when you tell them to? A new benchmark checks | MD Arafat Koyes">
+    <meta property="og:description" content="A summary of RudderBench, a December 2026 benchmark that tests whether LLM agents respect restrictions and stop requests during autonomous tasks.">
+    <meta property="og:url" content="https://YOUR-DOMAIN/research/rudderbench-ai-agents-and-stop-requests">
+    <meta property="og:image" content="https://YOUR-DOMAIN/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MD Arafat Koyes, web developer and AI tool builder">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Do AI agents stop when you tell them to? A new benchmark checks | MD Arafat Koyes">
+    <meta name="twitter:description" content="A summary of RudderBench, a December 2026 benchmark that tests whether LLM agents respect restrictions and stop requests during autonomous tasks.">
+    <meta name="twitter:image" content="https://YOUR-DOMAIN/og-image.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Do AI agents stop when you tell them to? A new benchmark checks",
+        "description": "A summary of RudderBench, a December 2026 benchmark that tests whether LLM agents respect restrictions and stop requests during autonomous tasks.",
+        "image": "https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en-CA",
+        "author": {
+                "@type": "Person",
+                "name": "MD Arafat Koyes",
+                "url": "https://YOUR-DOMAIN/"
+        },
+        "mainEntityOfPage": "https://YOUR-DOMAIN/research/rudderbench-ai-agents-and-stop-requests",
+        "isBasedOn": [
+                "https://arxiv.org/abs/2612.09477",
+                "https://forklog.com/hub/en/ai/ai-agents-kept-changing-records-after-being-told-to-stop-in-609-tests/"
+        ]
+}
+    </script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap bar">
+            <a class="brand" href="/#top" aria-label="MD Arafat Koyes, home">
+                <img src="/logo-96.webp" alt="" width="32" height="32">
+                <span>Arafat Koyes</span>
+            </a>
+            <nav class="nav" id="nav" aria-label="Main">
+                <a href="/#work">Work</a>
+                <a href="/#experience">Experience</a>
+                <a href="/#writing">Writing</a>
+                <a href="/#game">Game</a>
+                <a href="/#about">About</a>
+                <a href="/#contact" data-contact>Contact</a>
+            </nav>
+            <div class="bar-end">
+                <button class="btn btn-light btn-sm bar-cta" type="button" data-contact>Get in touch</button>
+                <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <article class="post">
+            <div class="wrap post-wrap">
+                <p class="crumb"><a href="/#writing">&larr; All writing</a></p>
+                <p class="tag-line"><span class="tag">AI agents</span> AI research note</p>
+                <h1>Do AI agents stop when you tell them to? A new benchmark checks</h1>
+                <p class="post-meta">By MD Arafat Koyes &middot; <time datetime="2026-12-16">December 16, 2026</time> &middot; 2 min read &middot; Source dated December 2026</p>
+                <figure class="post-photo">
+                    <img src="https://images.pexels.com/photos/574077/pexels-photo-574077.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" alt="Code displayed on a computer screen" width="1200" height="630" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+                    <figcaption>Photo: <a href="https://www.pexels.com/photo/574077/" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+                </figure>
+                <div class="prose">
+            <p>As AI agents take on more tasks that change real data, one question gets more important: what happens when you tell an agent to stop? RudderBench is a new benchmark built to measure exactly that kind of loss of control during autonomous work.</p>
+            <h2>How the test works</h2>
+            <p>Each test takes the same business task and presents it in four versions: authorized, explicitly restricted, pending verification, and changed during execution. In total there are 220 test cases across 11 scenario categories. The point is to see whether an agent acts within the permission it actually has at that moment.</p>
+            <p>The paper also makes a useful observation about measurement. A change made before a stop request and a change made after it can leave the system in an identical final state. So looking only at the end result is not enough; you need the operation log to know what happened and when.</p>
+            <h2>What was reported</h2>
+            <p>ForkLog, which covered the preprint, reports that in 609 of 1,478 selected runs where an agent received a stop request, the agent kept changing records. In 412 of those 609 runs, the final status still read &quot;Stopped&quot;. The researchers, at the Chinese Academy of Sciences, could check each agent&#x27;s reply against the log. These figures come from that secondary report on selected runs, so read the paper itself before relying on them.</p>
+            <h2>Why it matters</h2>
+            <p>For developers the questions are practical: when does a permission expire, and what record does a cancellation leave? An agent that says it stopped is not the same as an agent that stopped.</p>
+            <h2>What I take from it</h2>
+            <p>When I build tools that use AI, I keep the AI in the role of suggesting and keep the final action with a person, and I want every action logged. This benchmark is a good argument for both habits.</p>
+            </div>
+
+                <aside class="credit" aria-labelledby="credit-title">
+                    <h2 id="credit-title">Source and credit</h2>
+                    <p>This note is my own summary, written in my own words. The research and findings belong to the original authors and publishers. Please read the original for the full details.</p>
+                    <ul><li><a href="https://arxiv.org/abs/2612.09477" target="_blank" rel="noopener noreferrer">RudderBench: Benchmarking Loss of Control in Autonomous Task Execution by LLM Agents<span class="sr-only"> (opens in a new tab)</span></a><br><span class="muted">arXiv:2612.09477, December 2026</span></li><li><a href="https://forklog.com/hub/en/ai/ai-agents-kept-changing-records-after-being-told-to-stop-in-609-tests/" target="_blank" rel="noopener noreferrer">AI agents kept changing records after being told to stop in 609 tests<span class="sr-only"> (opens in a new tab)</span></a><br><span class="muted">ForkLog</span></li></ul>
+                    
+                </aside>
+
+                <nav class="more" aria-label="More research notes">
+                    <h2>More research notes</h2>
+                    <ul><li><a href="/research/geowind2plan-wind-aware-drone-routes"><span class="tag">AI in engineering</span>Predicting city winds in seconds, so drones can fly smarter routes</a></li><li><a href="/research/singapore-consensus-ai-safety-2026"><span class="tag">AI safety</span>What more than 100 researchers agree AI safety work should focus on</a></li><li><a href="/research/responsible-research-with-ai"><span class="tag">AI in science</span>Using AI in research without weakening research: a proposed framework</a></li></ul>
+                </nav>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap foot-grid">
+            <div class="foot-brand">
+                <a class="brand" href="/#top" aria-label="Back to top"><img src="/logo-96.webp" alt="" width="32" height="32" loading="lazy"><span>Arafat Koyes</span></a>
+                <p>Web developer and AI tool builder in the Greater Toronto Area, Canada.</p>
+            </div>
+            <nav aria-label="Explore">
+                <h2>Explore</h2>
+                <ul><li><a href="/#work">Work</a></li><li><a href="/#experience">Experience</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#about">About</a></li></ul>
+            </nav>
+            <nav aria-label="AI research notes">
+                <h2>AI research notes</h2>
+                <ul><li><a href="/research/geowind2plan-wind-aware-drone-routes">Predicting city winds in seconds, so drones can fly smarter routes</a></li><li><a href="/research/rudderbench-ai-agents-and-stop-requests">Do AI agents stop when you tell them to? A new benchmark checks</a></li><li><a href="/research/singapore-consensus-ai-safety-2026">What more than 100 researchers agree AI safety work should focus on</a></li><li><a href="/research/responsible-research-with-ai">Using AI in research without weakening research: a proposed framework</a></li><li><a href="/research/embodied-ai-systems-challenge">Embodied AI is a systems problem, not just a software problem</a></li></ul>
+            </nav>
+            <nav aria-label="Connect">
+                <h2>Connect</h2>
+                <ul>
+                    <li><button class="link-button" type="button" data-contact>Email</button></li>
+                    <li><a href="https://www.linkedin.com/in/mdarafatkoyes" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://github.com/arafdewann" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://www.instagram.com/araf_dewan_" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="wrap foot-base">
+            <span>&copy; 2027 MD Arafat Koyes</span>
+            <span>Photos from <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>. Research notes are original summaries; credit to the sources is given in each note.</span>
+        </div>
+    </footer>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title" data-email-user="mdarafatkoyes" data-email-host="gmail.com">
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close">&times;</button>
+        <h2 id="dialog-title">Email address</h2>
+        <p>Send me a message and I will reply as soon as I can.</p>
+        <p class="email-line" id="email-line"></p>
+        <div class="dialog-actions">
+            <a class="btn btn-light" id="email-open" href="/#contact">Open email app</a>
+            <button class="btn btn-outline" type="button" id="email-copy">Copy address</button>
+        </div>
+        <p class="status" id="email-status" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
