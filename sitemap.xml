@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://YOUR-DOMAIN/</loc>
+        <loc>https://building-websites-for-fun.vercel.app/</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/research/geowind2plan-wind-aware-drone-routes</loc>
+        <loc>https://building-websites-for-fun.vercel.app/research/geowind2plan-wind-aware-drone-routes</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/research/rudderbench-ai-agents-and-stop-requests</loc>
+        <loc>https://building-websites-for-fun.vercel.app/research/rudderbench-ai-agents-and-stop-requests</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/research/singapore-consensus-ai-safety-2026</loc>
+        <loc>https://building-websites-for-fun.vercel.app/research/singapore-consensus-ai-safety-2026</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/research/responsible-research-with-ai</loc>
+        <loc>https://building-websites-for-fun.vercel.app/research/responsible-research-with-ai</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/research/embodied-ai-systems-challenge</loc>
+        <loc>https://building-websites-for-fun.vercel.app/research/embodied-ai-systems-challenge</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://YOUR-DOMAIN/notes/website-security-and-sql-injection</loc>
+        <loc>https://building-websites-for-fun.vercel.app/notes/website-security-and-sql-injection</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
