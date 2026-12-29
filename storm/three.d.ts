@@ -19,6 +19,10 @@ declare module "https://unpkg.com/three@0.160.0/build/three.module.js" {
   export type PointsMaterial = any;
   export const Object3D: any;
   export type Object3D = any;
+  export const CanvasTexture: any;
+  export type CanvasTexture = any;
+  export const SRGBColorSpace: any;
+  export type SRGBColorSpace = any;
   export const BufferGeometry: any;
   export type BufferGeometry = any;
   export const CapsuleGeometry: any;
