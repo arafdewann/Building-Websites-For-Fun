@@ -213,6 +213,16 @@ button { font: inherit; }
 .facts dd { margin: 0; }
 
 /* call to action */
+.storm { padding-block: 0 clamp(3rem, 8vw, 6rem); }
+.storm-frame { position: relative; overflow: hidden; border-radius: var(--r-card); border: 1px solid var(--line); background: #070908; }
+.storm-frame img { display: block; width: 100%; height: auto; }
+.storm-copy { position: absolute; left: clamp(1.2rem, 4vw, 3.5rem); top: 50%; transform: translateY(-50%); max-width: 24rem; }
+.storm-kicker { margin: 0 0 0.6rem; color: #f5b83d; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.storm-copy h2 { margin: 0; font-size: clamp(1.8rem, 4.2vw, 3.2rem); letter-spacing: -0.04em; line-height: 1.05; text-shadow: 0 2px 24px rgba(0,0,0,.7); }
+.storm-copy p:last-child { margin: 0.8rem 0 0; color: #d4d4d8; }
+@media (max-width: 700px) {
+    .storm-copy { position: static; transform: none; max-width: none; padding: 1.2rem 1.2rem 1.5rem; background: #070908; }
+}
 .cta { padding-block: clamp(3rem, 8vw, 6rem); }
 .cta-inner { padding: clamp(2.5rem, 7vw, 5rem) 1.5rem; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
 .cta h2 { max-width: 18ch; margin-inline: auto; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.045em; }
