@@ -7,6 +7,18 @@ declare module "https://unpkg.com/three@0.160.0/build/three.module.js" {
   export type ACESFilmicToneMapping = any;
   export const AdditiveBlending: any;
   export type AdditiveBlending = any;
+  export const BoxGeometry: any;
+  export type BoxGeometry = any;
+  export const Color: any;
+  export type Color = any;
+  export const MeshPhysicalMaterial: any;
+  export type MeshPhysicalMaterial = any;
+  export const Points: any;
+  export type Points = any;
+  export const PointsMaterial: any;
+  export type PointsMaterial = any;
+  export const Object3D: any;
+  export type Object3D = any;
   export const BufferGeometry: any;
   export type BufferGeometry = any;
   export const CapsuleGeometry: any;

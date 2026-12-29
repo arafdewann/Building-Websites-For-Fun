@@ -1,12 +1,12 @@
 /*
- * Portfolio behaviour: mobile menu, contact pop-up, lazy-loaded 3D viewer, hero 3D scene.
+ * Portfolio behaviour: mobile menu, contact pop-up, 3D gaming PC, hero 3D scene.
  * Everything else on the page is plain HTML and CSS.
  */
 import { setupHero3D, setupTilt } from './hero3d.js';
 import { setupGame } from './game.js';
 import { setupCursor, setupEditor, setupMotion, setupReveal, setupSpotlight, setupTimeline } from './effects.js';
 import { setupStorm } from './storm/setup.js';
-const MODEL_VIEWER_URL = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+import { setupPC } from './pc3d.js';
 /* ---------- mobile menu ---------- */
 function setupMenu() {
     const button = document.querySelector('#menu-button');
@@ -75,46 +75,10 @@ function setupContact() {
         }
     });
 }
-/* ---------- 3D model: load the viewer only when it is close to the screen ---------- */
-function setupModel() {
-    const holder = document.getElementById('pc-model');
-    const status = document.getElementById('model-status');
-    if (!holder)
-        return;
-    let loaded = false;
-    const load = () => {
-        if (loaded)
-            return;
-        loaded = true;
-        const script = document.createElement('script');
-        script.type = 'module';
-        script.src = MODEL_VIEWER_URL;
-        script.addEventListener('error', () => {
-            if (status)
-                status.textContent = 'The 3D viewer could not load. Please refresh the page.';
-        });
-        document.head.append(script);
-    };
-    holder.querySelector('model-viewer')?.addEventListener('error', () => {
-        if (status)
-            status.textContent = 'The 3D model could not load right now.';
-    });
-    if (!('IntersectionObserver' in window)) {
-        load();
-        return;
-    }
-    const observer = new IntersectionObserver((entries, obs) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-            load();
-            obs.disconnect();
-        }
-    }, { rootMargin: '600px 0px' });
-    observer.observe(holder);
-}
 function init() {
     setupMenu();
     setupContact();
-    setupModel();
+    setupPC();
     setupHero3D();
     setupTilt();
     setupReveal();

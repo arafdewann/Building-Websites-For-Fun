@@ -8,13 +8,14 @@
 import { CapsuleGeometry, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, IcosahedronGeometry, LatheGeometry, Mesh, MeshStandardMaterial, PlaneGeometry, Shape, SphereGeometry, TorusGeometry, Vector2, Vector3, } from "https://unpkg.com/three@0.160.0/build/three.module.js";
 const paint = (color, roughness = 0.85, metalness = 0) => new MeshStandardMaterial({ color, roughness, metalness });
 const skin = paint("#c98d6b");
-const wool = paint("#4a5568");
-const trousers = paint("#3a322c");
+const wool = paint("#1c1e25", 0.9);
+const trousers = paint("#2a201a");
 const leather = paint("#5a3a22", 0.7);
-const fur = paint("#7d6a55", 1);
-const cloth = paint("#2f4a3a", 0.95);
-const iron = paint("#8b929c", 0.42, 0.85);
-const gold = paint("#c99a3c", 0.35, 0.9);
+const fur = paint("#7a5d3e", 1);
+const cloth = paint("#1f3d2b", 0.95);
+const iron = paint("#b3b9c2", 0.38, 0.85);
+const glove = paint("#25272d", 0.55, 0.5);
+const gold = paint("#e0a93a", 0.3, 0.9);
 const beardRed = paint("#a8401a", 0.95);
 function part(geometry, material, x = 0, y = 0, z = 0) {
     const mesh = new Mesh(geometry, material);
@@ -50,7 +51,7 @@ function makeHammer() {
     outline.closePath();
     const head = new ExtrudeGeometry(outline, { depth: 0.2, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 });
     hammer.add(part(head, iron, 0, -0.44, -0.1));
-    const glow = new MeshStandardMaterial({ color: "#c99a3c", emissive: "#ffb23a", emissiveIntensity: 0, roughness: 0.35, metalness: 0.8 });
+    const glow = new MeshStandardMaterial({ color: "#c99a3c", emissive: "#ffb23a", emissiveIntensity: 0.6, roughness: 0.35, metalness: 0.8 });
     for (const side of [-1, 1]) {
         for (const x of [-0.24, 0, 0.24]) {
             const ring = part(new TorusGeometry(x ? 0.055 : 0.08, 0.014, 8, 20), glow, x, -0.62, side * 0.13);
@@ -67,10 +68,11 @@ function makeArm(side) {
     const elbow = new Group();
     elbow.position.y = -0.5;
     elbow.add(part(new CapsuleGeometry(0.118, 0.26, 6, 14), skin, 0, -0.18, 0));
-    elbow.add(part(new CylinderGeometry(0.15, 0.12, 0.26, 14), iron, 0, -0.25, 0));
+    elbow.add(part(new CylinderGeometry(0.15, 0.12, 0.26, 14), glove, 0, -0.25, 0));
+    elbow.add(part(new TorusGeometry(0.15, 0.018, 8, 20).rotateX(Math.PI / 2), gold, 0, -0.13, 0));
     const hand = new Group();
     hand.position.y = -0.47;
-    hand.add(part(new SphereGeometry(0.145, 14, 12), iron));
+    hand.add(part(new SphereGeometry(0.15, 14, 12), glove));
     elbow.add(hand);
     arm.add(elbow);
     arm.userData.elbow = elbow;
@@ -125,16 +127,17 @@ function makeCloak() {
     material.side = DoubleSide;
     return { cloak: part(geometry, material, 0, 1.12, 0), still: Float32Array.from(position.array) };
 }
-const ease = (t) => t * t * (3 - 2 * t);
 export class Thor {
     constructor() {
         this.body = new Group();
-        this.eyes = new MeshStandardMaterial({ color: "#fff1c8", emissive: "#ffb23a", emissiveIntensity: 0.4, roughness: 0.3 });
+        this.eyes = new MeshStandardMaterial({ color: "#fff1c8", emissive: "#ffb23a", emissiveIntensity: 1.4, roughness: 0.3 });
         this.right = makeArm(-1);
         this.left = makeArm(1);
         this.hammer = makeHammer();
         this.cape = makeCloak();
         this.chest = new Group();
+        this.lookX = 0;
+        this.lookY = 0;
         for (const side of [-1, 1]) {
             this.body.add(part(new CapsuleGeometry(0.165, 0.42, 6, 14), trousers, side * 0.23, 0.55, 0));
             this.body.add(part(new CylinderGeometry(0.17, 0.19, 0.4, 14), leather, side * 0.25, 0.22, 0));
@@ -171,21 +174,35 @@ export class Thor {
         this.body.updateWorldMatrix(true, true);
         return this.hammer.hammer.localToWorld(this.hammer.tip.clone());
     }
-    /** raise: 0 hammer down, 1 hammer up. power: how much lightning is in him, 0 to 1. */
-    pose(seconds, raise, power) {
-        const up = ease(Math.min(Math.max(raise, 0), 1));
+    /** Where he looks, from -1 to 1 on both sides of the box. */
+    look(x, y) {
+        this.lookX = x;
+        this.lookY = y;
+    }
+    /**
+     * up: 0 hammer down, 1 hammer up (a little more means a small overshoot).
+     * power: how much lightning is in him, 0 to 1.
+     * crouch: 0 to 1, the dip before the lift. shake: how hard he trembles after the hit.
+     */
+    pose(seconds, up, power, crouch = 0, shake = 0) {
         const breath = Math.sin(seconds * 1.6);
-        this.chest.position.y = breath * 0.012;
-        this.head.rotation.set(-up * 0.3, -up * 0.22 + Math.sin(seconds * 0.5) * 0.08 * (1 - up), 0);
+        const lift = Math.min(Math.max(up, 0), 1);
+        this.body.position.y = -crouch * 0.14 + Math.sin(seconds * 40) * shake * 0.012;
+        this.body.rotation.z = Math.sin(seconds * 0.7) * 0.012 + Math.sin(seconds * 47) * shake * 0.01;
+        this.chest.position.set(Math.sin(seconds * 0.9) * 0.012, breath * 0.012, 0);
+        this.chest.rotation.x = crouch * 0.16 - lift * 0.12;
+        const watch = 1 - lift * 0.8;
+        this.head.rotation.set(-lift * 0.34 - this.lookY * 0.18 * watch, this.lookX * 0.4 * watch - lift * 0.1 + Math.sin(seconds * 0.5) * 0.06 * (1 - lift), Math.sin(seconds * 1.3) * 0.015);
         const { arm } = this.right;
-        arm.rotation.z = -0.32 - up * 2.5 - breath * 0.015;
-        arm.rotation.x = -0.12 * (1 - up);
-        arm.userData.elbow.rotation.set(-0.35 * (1 - up), 0, -0.12 * up);
-        this.left.arm.rotation.set(-0.1, 0, 0.42 + up * 0.18 + breath * 0.015);
-        this.left.arm.userData.elbow.rotation.set(-0.35 - up * 0.5, 0, -0.3);
-        this.eyes.emissiveIntensity = 0.4 + power * 5;
-        this.hammer.glow.emissiveIntensity = power * 6;
-        this.flapCloak(seconds, 0.6 + power);
+        arm.rotation.z = -0.32 - up * 2.5 - breath * 0.015 + crouch * 0.18;
+        arm.rotation.x = -0.12 * (1 - lift) - crouch * 0.25;
+        arm.userData.elbow.rotation.set(-0.35 * (1 - lift), 0, -0.12 * lift);
+        this.left.arm.rotation.set(-0.1 - crouch * 0.2, 0, 0.42 + lift * 0.18 + breath * 0.015 + shake * Math.sin(seconds * 38) * 0.03);
+        this.left.arm.userData.elbow.rotation.set(-0.35 - lift * 0.5, 0, -0.3);
+        this.eyes.emissiveIntensity = 1.4 + power * 5 + Math.sin(seconds * 3.1) * 0.25;
+        this.hammer.glow.emissiveIntensity = 0.6 + power * 6 + Math.sin(seconds * 2.4) * 0.15;
+        const gust = (Math.sin(seconds * 0.45) * 0.5 + 0.5) * Math.max(0, Math.sin(seconds * 0.9));
+        this.flapCloak(seconds, 0.7 + power + gust * 0.6);
     }
     flapCloak(seconds, wind) {
         const position = this.cape.cloak.geometry.getAttribute("position");

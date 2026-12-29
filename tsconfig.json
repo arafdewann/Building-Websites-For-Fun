@@ -22,6 +22,7 @@
     "hero3d.ts",
     "effects.ts",
     "game.ts",
+    "pc3d.ts",
     "storm/*.ts"
   ],
   "exclude": [
