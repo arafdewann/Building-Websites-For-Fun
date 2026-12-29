@@ -446,3 +446,23 @@ html.game-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .hero-inner > *, .badge-new, .stage { animation: none; }
 }
+
+/* ---------- the storm at the end of the page ---------- */
+.storm { position: relative; display: flex; align-items: center; min-height: min(100vh, 900px); overflow: hidden; background: #0b0b10; border-top: 1px solid var(--line); }
+.storm-stage { position: absolute; inset: 0; }
+.storm-stage canvas { display: block; }
+.storm-stage img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.storm .cta-inner { position: relative; padding: 0; text-align: left; background: none; border: 0; pointer-events: none; }
+.storm .cta-inner a, .storm .cta-inner button { pointer-events: auto; }
+.storm h2 { max-width: 11ch; margin-inline: 0; }
+.storm p { max-width: 27rem; margin-inline: 0; color: var(--text); }
+.storm .hero-actions { justify-content: flex-start; }
+.storm .storm-actions { margin-top: 0.8rem; }
+.storm .btn-outline { background: rgba(5, 5, 6, 0.55); }
+.storm .btn-outline:hover { background: var(--card-2); }
+.storm .btn[hidden] { display: none; }
+@media (max-width: 860px) {
+    .storm { display: block; min-height: 0; padding-top: 0; }
+    .storm-stage { position: relative; inset: auto; height: 62vh; height: 62svh; min-height: 380px; }
+    .storm .cta-inner { padding-top: 1.8rem; }
+}

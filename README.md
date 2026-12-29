@@ -15,6 +15,7 @@ A static site: HTML, CSS and TypeScript compiled to JavaScript. No framework and
 - Cyber City Escape, a short browser game built on canvas
 - Writing: my own notes, a note on SQL injection and website safety, and five AI research notes with sources credited
 - About, with scroll reveal, and a Contact pop-up that shows my email (no form)
+- A storm at the end of the page: Thor from the old Norse stories calls the lightning (three.js, with optional thunder sound)
 - Dark theme only; custom cursor, spotlight and 3D tilt effects that switch off for reduced-motion visitors
 
 ## Files
@@ -27,6 +28,7 @@ A static site: HTML, CSS and TypeScript compiled to JavaScript. No framework and
 | `style.css` | All styles |
 | `main.ts`, `hero3d.ts`, `effects.ts`, `game.ts` | TypeScript source |
 | `main.js`, `hero3d.js`, `effects.js`, `game.js` | Compiled JavaScript (this is what the browser loads) |
+| `storm/` | The storm at the end: sky, rain, lightning, thunder and Thor (`.ts` source and `.js`) |
 | `tsconfig.json` | TypeScript settings (strict mode) |
 | `vercel.json` | Security headers, clean URLs, noindex while private |
 | `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.well-known/security.txt` | Search and site metadata |

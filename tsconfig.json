@@ -21,7 +21,8 @@
     "main.ts",
     "hero3d.ts",
     "effects.ts",
-    "game.ts"
+    "game.ts",
+    "storm/*.ts"
   ],
   "exclude": [
     "node_modules"

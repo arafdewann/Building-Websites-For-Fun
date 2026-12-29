@@ -5,6 +5,7 @@
 import { setupHero3D, setupTilt } from './hero3d.js';
 import { setupGame } from './game.js';
 import { setupCursor, setupEditor, setupMotion, setupReveal, setupSpotlight, setupTimeline } from './effects.js';
+import { setupStorm } from './storm/setup.js';
 const MODEL_VIEWER_URL = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
 /* ---------- mobile menu ---------- */
 function setupMenu() {
@@ -123,5 +124,6 @@ function init() {
     setupEditor();
     setupMotion();
     setupGame();
+    setupStorm();
 }
 init();
