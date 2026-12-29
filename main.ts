@@ -5,7 +5,7 @@
 
 import { setupHero3D, setupTilt } from './hero3d.js';
 import { setupGame } from './game.js';
-import { setupCursor, setupEditor, setupReveal, setupSpotlight, setupTimeline } from './effects.js';
+import { setupCursor, setupEditor, setupMotion, setupReveal, setupSpotlight, setupTimeline } from './effects.js';
 
 const MODEL_VIEWER_URL = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
 
@@ -127,6 +127,7 @@ function init(): void {
     setupSpotlight();
     setupCursor();
     setupEditor();
+    setupMotion();
     setupGame();
 }
 

@@ -230,3 +230,45 @@ export function setupEditor() {
         }
     }, { threshold: 0.4 }).observe(root);
 }
+/* ---------- light touches of motion: scroll bar, headings, magnetic buttons ---------- */
+export function setupMotion() {
+    if (reducedMotion())
+        return;
+    // Thin progress bar at the top that fills as you scroll.
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(bar);
+    const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    // Section headings glide in with a short accent line.
+    if ('IntersectionObserver' in window) {
+        const titles = document.querySelectorAll('.section-title');
+        const seen = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('title-in');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.6 });
+        titles.forEach((t) => { t.classList.add('title-line'); seen.observe(t); });
+    }
+    // Buttons lean a few pixels toward the pointer.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.btn').forEach((btn) => {
+            btn.addEventListener('pointermove', (e) => {
+                const r = btn.getBoundingClientRect();
+                const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+                const y = ((e.clientY - r.top) / r.height - 0.5) * 6;
+                btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+            });
+            btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+        });
+    }
+}
