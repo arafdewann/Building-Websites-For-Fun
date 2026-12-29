@@ -58,7 +58,7 @@ function makeHammer(): { hammer: Group; tip: Vector3; glow: MeshStandardMaterial
   outline.closePath();
   const head = new ExtrudeGeometry(outline, { depth: 0.2, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2 });
   hammer.add(part(head, iron, 0, -0.44, -0.1));
-  const glow = new MeshStandardMaterial({ color: "#c99a3c", emissive: "#7cc8ff", emissiveIntensity: 0, roughness: 0.35, metalness: 0.8 });
+  const glow = new MeshStandardMaterial({ color: "#c99a3c", emissive: "#ffb23a", emissiveIntensity: 0, roughness: 0.35, metalness: 0.8 });
   for (const side of [-1, 1]) {
     for (const x of [-0.24, 0, 0.24]) {
       const ring = part(new TorusGeometry(x ? 0.055 : 0.08, 0.014, 8, 20), glow, x, -0.62, side * 0.13);
@@ -141,7 +141,7 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 
 export class Thor {
   readonly body = new Group();
-  private readonly eyes = new MeshStandardMaterial({ color: "#dfefff", emissive: "#6bbcff", emissiveIntensity: 0.4, roughness: 0.3 });
+  private readonly eyes = new MeshStandardMaterial({ color: "#fff1c8", emissive: "#ffb23a", emissiveIntensity: 0.4, roughness: 0.3 });
   private readonly head: Group;
   private readonly right = makeArm(-1);
   private readonly left = makeArm(1);
