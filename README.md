@@ -1,7 +1,7 @@
-# MD Arafat Koyes | Portfolio
+# MD Arafat | Portfolio
 live Link:  https://building-websites-for-fun.vercel.app
 
-Personal portfolio of MD Arafat Koyes: web developer, AI tool builder and operations supervisor in the Greater Toronto Area. I have built more than 300 websites in five years, as projects, freelance work and collaborations.
+Personal portfolio of MD Arafat: web developer, AI tool builder and operations supervisor in the Greater Toronto Area. I have built more than 300 websites in five years, as projects, freelance work and collaborations.
 
 A static site: HTML, CSS and TypeScript compiled to JavaScript. No framework and no build step on the host. Deployed from GitHub to Vercel.
 
